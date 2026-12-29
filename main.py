@@ -17,21 +17,33 @@ while True:
     elif play == "yes":
         print("\033[1mSimple Minigames\033[0m")
         print("Here are the games: ")
+        print("0. About Simple Minigames")
         print("1. Rock, Paper, Scissors")
         print("2. Heads or Tails")
         print("3. Magic 8-Ball")
         print("4. Guess The Fruit")
         print("5. Dice Roll Battle")
+        print("6. Guess The Number")
 
         game = int(input("select one of the game numbers: "))
         print("-------------------------------------------")
-        if game != 1 and game != 2 and game != 3 and game != 4 and game != 5:
+        if game != 0 and game != 1 and game != 2 and game != 3 and game != 4 and game != 5 and game != 6:
             print("Invalid choice!")
             continue
 
         #EXIT
         if game == 0:
-            print("Good Bye!")
+            print("Well then, not many want to learn about \033[1mSimple Minigames\033[0m\n" \
+            "but maybe you are different?!")
+            print("So this all started in a hackclub event, named 'VOYAGE'...\n" \
+            "I was 15 years old, and I hated programming! But due to critical \n" \
+            "circumstances in my Robotics Team, I had to not only balance being \n" \
+            "the Lead Builder and Driver, but also help out the programmers...🥺 \n" \
+            "and like I said, I barely knew any coding and I hated it, but I was \n" \
+            "unwillingly forced into the workforce😭. So I decided to make a software \n" \
+            "project on voyage, and lowkey learn a litle bit, so I kinda understand \n" \
+            "whats happening. Then I just kinda made this Simple Minigames thing, \n" \
+            "because I didn't know what else to code. Yeah, and thats really it...")
             break
 
         #ROCK PAPER SCISSORS
@@ -175,6 +187,53 @@ while True:
             print("Final Score: " + str(score) + "/7")
 
         #DICE ROLL BATTLE
-        print("You have selected")
+        if game == 5:
+            print("You have selected: \033[1mDice Roll Battle\033[0m")
+
+            # DRB PLAYER PICK
+            player = input("Please type 'roll' to roll the dice: ").lower()
+            if player == "roll":
+                pp = random.randint(1, 6)
+                print("You rolled " + str(pp))
+            else:
+                print("You failed to type roll, You \033[1mLOSE\033[0m")
+
+            # DRB COMPUTER PICK
+            cp = random.randint(1, 6)
+            print("Computer rolled " + str(cp))
+
+            # DRB OUTCOMES
+            if pp == cp:
+                print("It is a \033[1mTIE\033[0m")
+            elif pp > cp:
+                print("You \033[1mWIN\033[0m")
+            elif pp < cp:
+                print("You \033[1mLOSE\033[0m")
+
+        # GUESS THE NUMBER
+        if game == 6:
+            guesses = 1
+            guess_needed = True
+            print("You have selected: \033[1mGuess The Number\033[0m")
+            print("Guess a number I am thinking of, from 1-5... You get 2 guesses.")
+
+        # GTN COMPUTER PICK
+            cp = str(random.randint(1, 5))
+
+        # GTN PLAYER PICK
+            pp = str(input("Input your 1st guess: "))
+            if pp == cp:
+                print("Wow, you got it on your 1st try, AMAZING JOB!") 
+                continue
+            pp = str(input("Input your 2nd guess: "))
+            if pp == cp:
+                print("Good job, you guessed correct!")
+            else:
+                print("You didn't get it, better luck next time!")
+                print("The number was " + str(cp))
+                
+
+
+
 
 
