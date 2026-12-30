@@ -5,7 +5,7 @@ player = 0
 computer = 0
 cp = 0
 pp = 0
-
+attempts = 0
 while True:
     play = input("Do you want play Simple Minigames (yes or no) : ").lower()
     if play != "yes" and play != "no":
@@ -197,7 +197,7 @@ while True:
                 pp = random.randint(1, 6)
                 print("You rolled " + str(pp))
             else:
-                print("You failed to type roll, You \033[1mLOSE\033[0m")
+                print("You failed to correctly type 'roll', You \033[1mLOSE\033[0m")
 
             # DRB COMPUTER PICK
             cp = random.randint(1, 6)
@@ -222,16 +222,16 @@ while True:
             cp = str(random.randint(1, 5))
 
         # GTN PLAYER PICK
-            pp = str(input("Input your 1st guess: "))
+            pp = str(input("Please Input your 1st guess: "))
             if pp == cp:
                 print("Wow, you got it on your 1st try, AMAZING JOB!") 
                 continue
-            pp = str(input("Input your 2nd guess: "))
+            pp = str(input("Please Input your 2nd guess: "))
             if pp == cp:
                 print("Good job, you guessed correct!")
             else:
                 print("You didn't get it, better luck next time!")
-                print("The number was " + str(cp))
+                print("The correct number was " + str(cp))
 
         #HIGHER OR LOWER
         if game == 7:
@@ -258,8 +258,3 @@ while True:
                 continue
             else:
                 print("OH NO! You \033[1mLOSE\033[0m")
-
-
-
-
-
