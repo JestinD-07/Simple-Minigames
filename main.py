@@ -24,10 +24,11 @@ while True:
         print("4. Guess The Fruit")
         print("5. Dice Roll Battle")
         print("6. Guess The Number")
+        print("7. Crack The Code")
 
         game = int(input("select one of the game numbers: "))
         print("-------------------------------------------")
-        if game != 0 and game != 1 and game != 2 and game != 3 and game != 4 and game != 5 and game != 6:
+        if game != 0 and game != 1 and game != 2 and game != 3 and game != 4 and game != 5 and game != 6 and game != 7:
             print("Invalid choice!")
             continue
 
@@ -44,7 +45,7 @@ while True:
             "project on voyage, and lowkey learn a litle bit, so I kinda understand \n" \
             "whats happening. Then I just kinda made this Simple Minigames thing, \n" \
             "because I didn't know what else to code. Yeah, and thats really it...")
-            break
+            continue
 
         #ROCK PAPER SCISSORS
         elif game == 1:
@@ -231,7 +232,32 @@ while True:
             else:
                 print("You didn't get it, better luck next time!")
                 print("The number was " + str(cp))
-                
+
+        #HIGHER OR LOWER
+        if game == 7:
+            pp = 0
+            attempts = 10
+            print("You have selected: \033[1mHigher Or Lower\033[0m")
+            print("You have 10 guesses to guess the correct number!")
+
+        #COMPUTER PICK
+        cp = random.randint(1, 1000)
+
+        #PLAYER PICK
+        while pp != cp and attempts != 0:
+            pp = int(input("Guess what you think the number is (1-1000): "))
+            attempts -= 1
+
+        #OUTCOMES
+            if pp > cp:
+                print("The number is lower! " + str(attempts) + " attempts left...")
+            elif pp < cp:
+                print("The number is higher! " + str(attempts) + " attempts left...")
+            elif pp == cp:
+                print("CONGRATS! You \033[1mWIN\033[0m")
+                continue
+            else:
+                print("OH NO! You \033[1mLOSE\033[0m")
 
 
 
